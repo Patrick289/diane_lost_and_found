@@ -35,6 +35,26 @@ class DashboardTest extends TestCase
         $response->assertOk();
     }
 
+    public function test_unverified_users_can_visit_their_dashboard(): void
+    {
+        $user = User::factory()->unverified()->create();
+
+        $this->actingAs($user)
+            ->get(route('dashboard', ['current_team' => $user->currentTeam->slug]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('dashboard'));
+    }
+
+    public function test_unverified_users_cannot_access_another_teams_dashboard(): void
+    {
+        $user = User::factory()->unverified()->create();
+        $otherUser = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('dashboard', ['current_team' => $otherUser->currentTeam->slug]))
+            ->assertForbidden();
+    }
+
     public function test_dashboard_includes_pending_invitations_for_the_authenticated_user()
     {
         $owner = User::factory()->create(['name' => 'Taylor Otwell']);

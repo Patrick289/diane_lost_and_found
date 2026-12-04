@@ -1,10 +1,10 @@
-import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
-import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
-import { NavMain } from '@/components/nav-main';
-import { NavUser } from '@/components/nav-user';
-import { TeamSwitcher } from '@/components/team-switcher';
+import { Link, usePage } from "@inertiajs/react";
+import { BookOpen, FolderGit2, LayoutGrid } from "lucide-react";
+import AppLogo from "@/components/app-logo";
+import { NavFooter } from "@/components/nav-footer";
+import { NavMain } from "@/components/nav-main";
+import { NavUser } from "@/components/nav-user";
+import { TeamSwitcher } from "@/components/team-switcher";
 import {
     Sidebar,
     SidebarContent,
@@ -13,19 +13,19 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
-import type { NavItem } from '@/types';
+} from "@/components/ui/sidebar";
+import { dashboard } from "@/routes";
+import type { NavItem } from "@/types";
 
 export function AppSidebar() {
     const page = usePage();
-    const dashboardUrl = page.props.currentTeam
-        ? dashboard(page.props.currentTeam.slug)
-        : '/';
+    const dashboardUrl = page.props.currentTeam ? dashboard(page.props.currentTeam.slug) : "/";
 
     const mainNavItems: NavItem[] = [
+        { title: "Lost & found", href: "/items", icon: LayoutGrid },
+        { title: "My reports", href: "/items?mine=1", icon: LayoutGrid },
         {
-            title: 'Dashboard',
+            title: "Dashboard",
             href: dashboardUrl,
             icon: LayoutGrid,
         },
@@ -33,13 +33,13 @@ export function AppSidebar() {
 
     const footerNavItems: NavItem[] = [
         {
-            title: 'Repository',
-            href: 'https://github.com/laravel/react-starter-kit',
+            title: "Repository",
+            href: "https://github.com/laravel/react-starter-kit",
             icon: FolderGit2,
         },
         {
-            title: 'Documentation',
-            href: 'https://laravel.com/docs/starter-kits#react',
+            title: "Documentation",
+            href: "https://laravel.com/docs/starter-kits#react",
             icon: BookOpen,
         },
     ];

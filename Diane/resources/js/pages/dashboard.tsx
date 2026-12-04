@@ -1,18 +1,15 @@
-import { Head } from '@inertiajs/react';
-import { useState } from 'react';
-import PendingInvitationsModal from '@/components/pending-invitations-modal';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
-import { dashboard } from '@/routes';
-import type { DashboardInvitation } from '@/types';
+import { Head } from "@inertiajs/react";
+import { useState } from "react";
+import PendingInvitationsModal from "@/components/pending-invitations-modal";
+import { dashboard } from "@/routes";
+import type { DashboardInvitation } from "@/types";
 
 type Props = {
     pendingInvitations?: DashboardInvitation[];
 };
 
 export default function Dashboard({ pendingInvitations = [] }: Props) {
-    const [showInvitations, setShowInvitations] = useState(
-        pendingInvitations.length > 0,
-    );
+    const [showInvitations, setShowInvitations] = useState(pendingInvitations.length > 0);
 
     return (
         <>
@@ -22,20 +19,24 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
                 open={pendingInvitations.length > 0 && showInvitations}
                 onOpenChange={setShowInvitations}
             />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                </div>
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+            <div className="p-8">
+                <h1 className="text-3xl font-bold">Welcome to FoundIt</h1>
+                <p className="mt-3 text-muted-foreground">
+                    Find what you lost, help someone else, and manage your reports.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-4">
+                    <a
+                        href="/items"
+                        className="rounded-xl border border-primary bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-primary/90"
+                    >
+                        Browse lost & found
+                    </a>
+                    <a href="/items/create" className="rounded-xl border px-5 py-3">
+                        Report an item
+                    </a>
+                    <a href="/items?mine=1" className="rounded-xl border px-5 py-3">
+                        My reports
+                    </a>
                 </div>
             </div>
         </>
@@ -45,8 +46,8 @@ export default function Dashboard({ pendingInvitations = [] }: Props) {
 Dashboard.layout = (props: { currentTeam?: { slug: string } | null }) => ({
     breadcrumbs: [
         {
-            title: 'Dashboard',
-            href: props.currentTeam ? dashboard(props.currentTeam.slug) : '/',
+            title: "Dashboard",
+            href: props.currentTeam ? dashboard(props.currentTeam.slug) : "/",
         },
     ],
 });

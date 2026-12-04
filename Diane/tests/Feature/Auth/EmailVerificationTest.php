@@ -22,11 +22,11 @@ class EmailVerificationTest extends TestCase
         $response->assertOk();
     }
 
-    public function test_unverified_users_are_redirected_to_the_email_verification_prompt(): void
+    public function test_unverified_users_must_verify_before_deleting_their_account(): void
     {
         $user = User::factory()->unverified()->create();
 
-        $response = $this->actingAs($user)->get(route('appearance.edit'));
+        $response = $this->actingAs($user)->delete(route('profile.destroy'));
 
         $response->assertRedirect(route('verification.notice'));
     }
